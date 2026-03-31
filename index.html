@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dolce Blossom - Flowers & Candy Shop</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="LOGOS/LOGO.jpeg" type="image/jpeg">
+      <link rel="icon" type="image/png" href="LOGOS/ICON.png">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <img src="LOGOS/LOGO.jpeg" alt="Dolce Blossom Logo">
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#flowers">Flowers</a></li>
+                <li><a href="#candies">Candies</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="lang-switch" id="langSwitch" aria-label="Switch language">
+                    <span class="lang-label" id="langLabel">عربي</span>
+                </button>
+                <button class="cart-btn" id="cartBtn" aria-label="Shopping cart">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <span class="hero-tag">Fresh Flowers & Sweet Treats</span>
+                <h1>Where <span class="highlight">Blossoms</span> Meet <span class="highlight">Sweetness</span></h1>
+                <p>Handpicked flowers and handcrafted sour candies to brighten every moment. From elegant bouquets to tangy delights, we bring joy to your doorstep.</p>
+                <div class="hero-buttons">
+                    <a href="#flowers" class="btn btn-primary">Shop Flowers</a>
+                    <a href="#candies" class="btn btn-secondary">Shop Candies</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="LOGOS/LOGO.jpeg" alt="Dolce Blossom">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Bar -->
+    <section class="features-bar">
+        <div class="container">
+            <div class="feature">
+                <div class="feature-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                    <h4>Free Delivery</h4>
+                    <p>On orders over 50 <img src="ph/Saudi_Riyal_Symbol.svg.png" class="sar-icon" alt="﷼"></p>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </div>
+                <div>
+                    <h4>Made with Love</h4>
+                    <p>Handcrafted products</p>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <div>
+                    <h4>Premium Quality</h4>
+                    <p>Always fresh & delicious</p>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <div>
+                    <h4>24/7 Support</h4>
+                    <p>We're here to help</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flowers Section -->
+    <section class="section flowers-section" id="flowers">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Collection</span>
+                <h2>Beautiful <span class="highlight">Flowers</span></h2>
+                <p>Fresh, hand-picked blooms arranged with care and delivered with love</p>
+            </div>
+            <div class="product-grid flowers-grid-3">
+                <!-- Tulip -->
+                <div class="product-card" data-category="tulips">
+                    <div class="product-badge">Popular</div>
+                    <div class="product-image tulip-bg">
+                        <img src="ph/tulip.jpeg" alt="Tulip Bouquet">
+                    </div>
+                    <div class="product-info">
+                        <h3>Tulip Bouquet 🌷</h3>
+                        <p>🌷 Gorgeous pink tulips that radiate elegance and softness. A perfect way to add beauty and warmth to any moment! ✨</p>
+                        <div class="product-footer">
+                            <span class="price">34.99 <img src="ph/Saudi_Riyal_Symbol.svg.png" class="sar-icon" alt="ر.س"></span>
+                            <button class="add-to-cart" data-name="Tulip Bouquet" data-price="34.99">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lily -->
+                <div class="product-card" data-category="lilies">
+                    <div class="product-badge new">New</div>
+                    <div class="product-image lily-bg">
+                        <img src="ph/lily.jpeg" alt="Lily Bundle">
+                    </div>
+                    <div class="product-info">
+                        <h3>Lily Bundle 🌸</h3>
+                        <p>🌿 Elegant & fragrant lilies in dreamy pink and white tones. A touch of magic for every occasion! 💫</p>
+                        <div class="product-footer">
+                            <span class="price">49.99 <img src="ph/Saudi_Riyal_Symbol.svg.png" class="sar-icon" alt="ر.س"></span>
+                            <button class="add-to-cart" data-name="Lily Bundle" data-price="49.99">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rose -->
+                <div class="product-card" data-category="roses">
+                    <div class="product-badge best">Best Seller</div>
+                    <div class="product-image rose-bg">
+                        <img src="ph/rose.jpeg" alt="Rose Bouquet">
+                    </div>
+                    <div class="product-info">
+                        <h3>Rose Bouquet 🌹</h3>
+                        <p>❤️ A dozen premium long-stem red roses — the timeless symbol of love & romance. Say it with roses! 💐</p>
+                        <div class="product-footer">
+                            <span class="price">59.99 <img src="ph/Saudi_Riyal_Symbol.svg.png" class="sar-icon" alt="ر.س"></span>
+                            <button class="add-to-cart" data-name="Rose Bouquet" data-price="59.99">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-divider">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6.01,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" fill="currentColor"></path>
+        </svg>
+    </div>
+
+    <!-- Candies Section -->
+    <section class="section candies-section" id="candies">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Sweets</span>
+                <h2>Delicious <span class="highlight">Sweets</span></h2>
+                <p>Handcrafted candy experiences that bring joy to every bite</p>
+            </div>
+            <div class="product-grid candy-grid-2">
+                <div class="product-card candy-card">
+                    <div class="product-badge">Fan Favorite</div>
+                    <div class="product-image candy-bg-1">
+                        <img src="ph/lucky scoop.jpeg" alt="Lucky Scoop">
+                    </div>
+                    <div class="product-info">
+                        <h3>Lucky Scoop 🍨</h3>
+                        <p>🎲 Test your luck with every scoop! A surprise mix of candies in exciting flavors & colors. Every scoop is a new adventure! 🍬🎉</p>
+                        <div class="product-footer">
+                            <span class="price">8.99 <img src="ph/Saudi_Riyal_Symbol.svg.png" class="sar-icon" alt="ر.س"></span>
+                            <button class="add-to-cart" data-name="Lucky Scoop" data-price="8.99">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card candy-card">
+                    <div class="product-badge best">Best Seller</div>
+                    <div class="product-image candy-bg-5">
+                        <img src="ph/Blossom Box.jpeg" alt="Blossom Box">
+                    </div>
+                    <div class="product-info">
+                        <h3>Blossom Box 🎁</h3>
+                        <p>🌺 A curated candy experience! Hand-picked sweets in various flavors & shapes with delicious dipping sauces. Mix, match & enjoy! Perfect as a gift or for sharing sweet moments 💝🍭</p>
+                        <div class="product-footer">
+                            <span class="price">14.99 <img src="ph/Saudi_Riyal_Symbol.svg.png" class="sar-icon" alt="ر.س"></span>
+                            <button class="add-to-cart" data-name="Blossom Box" data-price="14.99">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="LOGOS/LOGO.jpeg" alt="About Dolce Blossom">
+                </div>
+                <div class="about-text">
+                    <span class="section-tag">Our Story</span>
+                    <h2>About <span class="highlight">Dolce Blossom</span></h2>
+                    <p>Born from a love of beautiful flowers and sweet treats, Dolce Blossom is your one-stop shop for brightening someone's day. We believe that the combination of fresh blooms and handcrafted sour candies creates the perfect gift for any occasion.</p>
+                    <p>Every bouquet is hand-arranged by our talented florists, and every candy is crafted with the finest ingredients. We take pride in delivering happiness, one blossom and one candy at a time.</p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-number">5K+</span>
+                            <span class="stat-label">Happy Customers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">200+</span>
+                            <span class="stat-label">Arrangements</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">30+</span>
+                            <span class="stat-label">Candy Flavors</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Reviews</span>
+                <h2>What Our <span class="highlight">Customers</span> Say</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p>"The tulips were absolutely stunning and lasted over two weeks! And the sour belts are dangerously addictive. Best combo ever!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ا</div>
+                        <div>
+                            <strong>ريم العنزي</strong>
+                            <span>Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p>"Ordered the rose bouquet and Blossom Mix Box for my mom's birthday. She was thrilled! The packaging was gorgeous too."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ش</div>
+                        <div>
+                            <strong>ليلى الشمري</strong>
+                            <span>Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p>"Dolce Blossom never disappoints! The lilies smell heavenly and the sour worms are my kids' absolute favorite treat."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ع</div>
+                        <div>
+                            <strong>نورة العتيبي</strong>
+                            <span>Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">We’re Here to Help</span>
+                <h2>Get in <span class="highlight">Touch</span></h2>
+                <p>Have questions or special requests? We'd love to hear from you!</p>
+            </div>
+            <div class="contact-grid">
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" placeholder="How can we help?">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" rows="5" placeholder="Tell us what you need..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                </form>
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <h4>Visit Us</h4>
+                        <p>123 Blossom Street<br>Flower District, FL 33101</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        </div>
+                        <h4>Call Us</h4>
+                        <p>+1 (555) 123-4567<br>Mon - Sat, 9am - 7pm</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </div>
+                        <h4>Email Us</h4>
+                        <p>dolceBloossom@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="LOGOS/LOGO.jpeg" alt="Dolce Blossom" class="footer-logo">
+                    <p>Where blooms meet sweetness. Spreading joy with flowers and sweets since 2026.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="#flowers">Flowers</a></li>
+                        <li><a href="#candies">Candies</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/dolcebloossom/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </a>
+                        <a href="https://www.tiktok.com/@dolcebloossom?_r=1&_t=ZS-94We1kxOgnU" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="TikTok">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Dolce Blossom. All rights reserved. Crafted with love.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="cart-close" id="cartClose" aria-label="Close cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <span class="cart-empty-icon">🛒</span>
+                <p>Your cart is empty</p>
+                <a href="#flowers" class="btn btn-secondary" id="startShopping">Start Shopping</a>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display:none;">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">0.00 <img src="ph/Saudi_Riyal_Symbol.svg.png" class="sar-icon" alt="ر.س"></span>
+            </div>
+            <button class="btn btn-primary btn-full" id="checkoutBtn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toastMessage">Item added to cart!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
