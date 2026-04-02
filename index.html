@@ -107,6 +107,38 @@
         </div>
     </section>
 
+    <!-- Lucky Draw Section -->
+    <section class="section lucky-section" id="lucky">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Lucky Draw</span>
+                <h2>Spin & <span class="highlight">Win</span></h2>
+                <p>Enter your name, spin the wheel, and you might get your invoice for free!</p>
+            </div>
+            <div class="lucky-card">
+                <div class="lucky-form">
+                    <label for="luckyName">Your Name</label>
+                    <input type="text" id="luckyName" placeholder="Enter your name to spin" autocomplete="name">
+                    <button class="btn btn-primary" id="spinBtn">Spin the Wheel</button>
+                    <p class="lucky-result" id="luckyResult" aria-live="polite">Result will appear here.</p>
+                </div>
+                <div class="lucky-wheel-wrap">
+                    <div class="wheel-pointer" aria-hidden="true"></div>
+                    <div class="wheel" id="luckyWheel" aria-hidden="true">
+                        <span>Free Invoice</span>
+                        <span>10% Off</span>
+                        <span>Free Delivery</span>
+                        <span>Try Again</span>
+                        <span>Sweet Gift</span>
+                        <span>5% Off</span>
+                        <span>Lucky Next Time</span>
+                        <span>Bonus Treat</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Flowers Section -->
     <section class="section flowers-section" id="flowers">
         <div class="container">

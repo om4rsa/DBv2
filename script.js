@@ -22,6 +22,10 @@ const toast = document.getElementById('toast');
 const toastMessage = document.getElementById('toastMessage');
 const contactForm = document.getElementById('contactForm');
 const checkoutBtn = document.getElementById('checkoutBtn');
+const spinBtn = document.getElementById('spinBtn');
+const luckyName = document.getElementById('luckyName');
+const luckyResult = document.getElementById('luckyResult');
+const luckyWheel = document.getElementById('luckyWheel');
 
 // --- Navbar Scroll Effect ---
 window.addEventListener('scroll', () => {
@@ -250,9 +254,7 @@ const translations = {
         'Candy Flavors': 'نكهات الحلوى',
         // Testimonials
         'Reviews': 'التقييمات',
-        'What Our': 'ماذا يقولون',
-        'Customers': 'العملاء',
-        'Say': 'لنا',
+        'What Our Customers Say': 'ماذا يقولون العملاء عنا',
         '"The tulips were absolutely stunning and lasted over two weeks! And the sour belts are dangerously addictive. Best combo ever!"': '"التوليب يهبل مرّة وقعد أكثر من أسبوعين! والحلاو الحامض لذيذ مرّة. أفضل توليفة بدون منازع."',
         '"Ordered the rose bouquet and Blossom Mix Box for my mom\'s birthday. She was thrilled! The packaging was gorgeous too."': '"طلبت باقة الجوري وصندوق بلوسوم ميكس لعيد ميلاد أمي. مرّة انبسطت، والتغليف كان بعد مرّة مرتب."',
         '"Dolce Blossom never disappoints! The lilies smell heavenly and the sour worms are my kids\' absolute favorite treat."': '"دولتشي بلوسوم ما يخيب أبدًا! ريحة الزنبق خيال، والحلاو الحامض هو المفضل عند عيالي."',
@@ -299,6 +301,23 @@ const translations = {
         'Start Shopping': 'ابدأ التسوق',
         'Total:': 'المجموع:',
         'Checkout': 'إتمام الشراء',
+        // Lucky Draw
+        'Lucky Draw': 'سحب الحظ',
+        'Spin &': 'اسحب و',
+        'Win': 'اربح',
+        'Spin & Win': 'اسحب واربح',
+        'Enter your name, spin the wheel, and you might get your invoice for free!': 'اكتب اسمك واسحب العجلة، ويمكن تكون فاتورتك مجانية!',
+        'Enter your name to spin': 'اكتب اسمك للسحب',
+        'Spin the Wheel': 'اسحب العجلة',
+        'Result will appear here.': 'النتيجة راح تظهر هنا.',
+        'Free Invoice': 'فاتورتك مجانية',
+        '10% Off': 'خصم 10%',
+        'Free Delivery': 'توصيل مجاني',
+        'Try Again': 'حاول مرة ثانية',
+        'Sweet Gift': 'هدية حلوى',
+        '5% Off': 'خصم 5%',
+        'Lucky Next Time': 'الحظ المرة الجاية',
+        'Bonus Treat': 'حلوى إضافية',
     }
 };
 
@@ -380,6 +399,20 @@ function switchLanguage() {
             candiesTitle.innerHTML = 'حلويات <span class="highlight">لذيذة</span>';
         }
 
+        // Testimonials title (keep highlight on "العملاء")
+        const testimonialsTitle = document.querySelector('.testimonials-section .section-header h2');
+        if (testimonialsTitle) {
+            testimonialsTitle.innerHTML = 'ماذا يقولون <span class="highlight">العملاء</span> عنا';
+        }
+
+        // Lucky draw title with highlight
+        const luckyTitle = document.querySelector('.lucky-section .section-header h2');
+        if (luckyTitle) {
+            luckyTitle.innerHTML = 'اسحب و <span class="highlight">اربح</span>';
+        }
+
+        updateWheelLabels();
+
     } else {
         // Switch back to English
         currentLang = 'en';
@@ -413,10 +446,144 @@ function switchLanguage() {
         if (candiesTitle) {
             candiesTitle.innerHTML = 'Delicious <span class="highlight">Sweets</span>';
         }
+
+        // Testimonials title (keep highlight on "Customers")
+        const testimonialsTitle = document.querySelector('.testimonials-section .section-header h2');
+        if (testimonialsTitle) {
+            testimonialsTitle.innerHTML = 'What Our <span class="highlight">Customers</span> Say';
+        }
+
+        // Lucky draw title with highlight
+        const luckyTitle = document.querySelector('.lucky-section .section-header h2');
+        if (luckyTitle) {
+            luckyTitle.innerHTML = 'Spin & <span class="highlight">Win</span>';
+        }
+
+        updateWheelLabels();
     }
 }
 
 langSwitch.addEventListener('click', switchLanguage);
+
+// --- Lucky Draw Wheel ---
+const wheelSegments = [
+    { id: 'free', en: 'Free Invoice', ar: 'فاتورتك مجانًا' },
+    { id: '10', en: '10% Off', ar: 'خصم 10%' },
+    { id: 'delivery', en: 'Free Delivery', ar: 'توصيل علينا' },
+    { id: 'try', en: 'Try Again', ar: 'جرّب مرة ثانية' },
+    { id: 'gift', en: 'Sweet Gift', ar: 'هدية حلوة' },
+    { id: '5', en: '5% Off', ar: 'خصم 5%' },
+    { id: 'next', en: 'Lucky Next Time', ar: 'جرب حظك المرة الجاية' },
+    { id: 'bonus', en: 'Bonus Treat', ar: 'حلاوة زيادة' }
+];
+
+let wheelRotation = 0;
+let isSpinning = false;
+const luckyWinnerName = 'ريم العنزي';
+const wheelOffset = -22.5;
+const funnyMessages = {
+    ar: [
+        'حظ أوفر يا وحش 😂🍀',
+        'اليوم مو يومك.. بكرا أحلى 😅✨',
+        'يا كثر الحظ بس اليوم مو نصيبك 😜🎯',
+        'الدنيا حظوظ.. جرّب مرة ثانية 😉✨',
+        'اللي يفوز اليوم بكرا يعزم 😅🍔',
+        'خذها بروح حلوة.. حظك قريب 😂🍀'
+    ],
+    en: [
+        'Better luck next time 😂🍀',
+        'Try again 😅✨',
+        'Snack time instead 😜🍿',
+        'Luck is taking a nap today 😹🌀',
+        'Not your day… tomorrow will be better 😅🎯'
+    ]
+};
+
+function normalizeName(value) {
+    return value.replace(/\s+/g, ' ').trim();
+}
+
+function updateWheelLabels() {
+    if (!luckyWheel) return;
+    const labels = luckyWheel.querySelectorAll('span');
+    labels.forEach((label, i) => {
+        const segment = wheelSegments[i];
+        if (!segment) return;
+        label.textContent = currentLang === 'ar' ? segment.ar : segment.en;
+    });
+}
+
+updateWheelLabels();
+
+if (spinBtn && luckyWheel) {
+    spinBtn.addEventListener('click', () => {
+        if (isSpinning) return;
+        const name = luckyName ? luckyName.value.trim() : '';
+
+        if (!name) {
+            showToast(currentLang === 'ar' ? 'اكتب اسمك قبل السحب' : 'Please enter your name to spin.');
+            if (luckyName) luckyName.focus();
+            return;
+        }
+
+        isSpinning = true;
+        spinBtn.disabled = true;
+        spinBtn.style.opacity = '0.7';
+        if (luckyResult) {
+            luckyResult.textContent = currentLang === 'ar' ? 'جاري السحب...' : 'Spinning...';
+        }
+
+        const segmentCount = wheelSegments.length;
+        const segmentAngle = 360 / segmentCount;
+        const spins = 4 + Math.floor(Math.random() * 3);
+        const currentNormalized = ((wheelRotation % 360) + 360) % 360;
+        const normalizedName = normalizeName(name);
+        const freeIndex = 0;
+        const tryAgainIndex = 3;
+        const luckyNextIndex = 6;
+
+        let targetIndex = freeIndex;
+        if (normalizedName !== luckyWinnerName) {
+            targetIndex = Math.random() < 0.65 ? luckyNextIndex : tryAgainIndex;
+        }
+
+        const targetCenter = (wheelOffset + targetIndex * segmentAngle + segmentAngle / 2 + 360) % 360;
+        const targetNormalized = (360 - targetCenter + 360) % 360;
+        const delta = (targetNormalized - currentNormalized + 360) % 360;
+
+        wheelRotation += spins * 360 + delta;
+        luckyWheel.style.transform = `rotate(${wheelRotation}deg)`;
+
+        setTimeout(() => {
+            const normalized = ((wheelRotation % 360) + 360) % 360;
+            const theta = (360 - normalized + 360) % 360;
+            const adjusted = (theta - wheelOffset + 360) % 360;
+            const index = Math.floor(adjusted / segmentAngle) % segmentCount;
+            const segment = wheelSegments[index];
+            if (luckyResult) {
+                if (segment.id === 'free') {
+                    luckyResult.textContent =
+                        currentLang === 'ar'
+                            ? `مبروك يا ${name}! فاتورتك مجانية يا بطلة 🎉🧾`
+                            : `Congrats ${name}! Your invoice is free 🎉🧾`;
+                } else {
+                    const isTry = segment.id === 'try';
+                    if (currentLang === 'ar') {
+                        const msg = funnyMessages.ar[Math.floor(Math.random() * funnyMessages.ar.length)];
+                        luckyResult.textContent = msg;
+                    } else {
+                        const msg = funnyMessages.en[Math.floor(Math.random() * funnyMessages.en.length)];
+                        luckyResult.textContent = msg;
+                    }
+                }
+            }
+
+            isSpinning = false;
+            spinBtn.disabled = false;
+            spinBtn.style.opacity = '1';
+        }, 4000);
+    });
+}
 
 // --- Scroll Reveal Animation ---
 const observerOptions = {
